@@ -1,0 +1,44 @@
+# 数据隐站 · DSH 插件 bundle patch
+#
+# 两行 insert：
+#   1) 插件自身：Host 侧本机回环代理（/sanitized-data/api）+ Web 侧工具卡/侧栏入口。
+#   2) MCP client 行：市场安装与 `dsh plugin add` 都不会执行旧 install.ps1，
+#      所以 16 个 MCP 工具必须由 bundle 自带 patch 注册，否则用户装完看不到工具。
+#
+# 路径全部用 Loader 的 `!!js` 表达式（在 DSH 宿主进程内、按当前平台求值），不写死任何开发者路径：
+#   - command：优先 env `YINZHAN_MCP`（MCP 可执行文件完整路径）；
+#     否则 Windows 取 %LOCALAPPDATA%\Programs\Sanitized_Data\Sanitized_Data_MCP.exe，
+#     macOS 取 /Applications/Sanitized_Data.app/Contents/MacOS/Sanitized_Data_MCP。
+#   - cwd：优先 env `YINZHAN_HOME`；否则取上面 exe 的同级安装目录。
+#
+# ⚠️ macOS 分支只是按 .app 安装包惯例写的**推测路径，尚未在 Mac 真机验证**（stdio 启动、
+#    _internal 资源目录、cwd 均未实测）；如实际安装包不同，用 YINZHAN_MCP / YINZHAN_HOME 覆盖。
+#    `dsh.bundle.platforms` 声明 win32+darwin 是产品口径（macOS 版），插件侧 macOS 风险见 README。
+#
+# 行 id 必须保持 `mcp-sanitized-data`（与旧 install.ps1 写入用户 profile 的 id 一致）：
+# 老用户 profile 里已存在同名 id 时，后应用的 profile 层会覆盖 bundle 层，最终只保留一个
+# `serverName: sanitized-data` 行；若换成新 id 会出现两行同 serverName，加载时直接报错。
+- insert:
+    - id: blctek-sanitize-detect
+      name: "dsh-plugin-sanitized-data"
+    - id: mcp-sanitized-data
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        transport: stdio
+        serverName: sanitized-data
+        # %LOCALAPPDATA% 在 Windows 上必然存在；缺失时直接退到系统级安装目录，不拼出错误路径。
+        command: !!js >-
+          process.env.YINZHAN_MCP || (process.platform === 'win32'
+          ? (process.env.LOCALAPPDATA
+          ? process.env.LOCALAPPDATA + '\\Programs\\Sanitized_Data\\Sanitized_Data_MCP.exe'
+          : 'C:\\Program Files\\Sanitized_Data\\Sanitized_Data_MCP.exe')
+          : '/Applications/Sanitized_Data.app/Contents/MacOS/Sanitized_Data_MCP')
+        args: []
+        cwd: !!js >-
+          process.env.YINZHAN_HOME || (process.platform === 'win32'
+          ? (process.env.LOCALAPPDATA
+          ? process.env.LOCALAPPDATA + '\\Programs\\Sanitized_Data'
+          : 'C:\\Program Files\\Sanitized_Data')
+          : '/Applications/Sanitized_Data.app/Contents/MacOS')
+        toolCallTimeoutMs: 600000
+        failOnStartupError: false

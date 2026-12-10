@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sanitized Data detect",
+    "description": "Call the 16 local Sanitized Data tools from chat: tool cards show redacted counts, self-check results and job ids, and open the local workbench for review. Everything runs locally; no outbound calls."
+  }
+}
