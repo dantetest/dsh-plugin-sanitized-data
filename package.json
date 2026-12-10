@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-sanitized-data",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "DSH tool cards and a local workbench entry for the Sanitized Data MCP server: redact sensitive information on your machine before files go to AI, and restore the real values when AI returns them.",
   "type": "module",
   "main": "./lib/index.js",
