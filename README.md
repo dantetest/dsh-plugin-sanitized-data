@@ -36,11 +36,11 @@ are not uploaded.
 ### Install
 
 ```bash
-# install directly from this repository (current)
-dsh plugin --profile <profile> add https://github.com/dantetest/dsh-plugin-sanitized-data
+# npm (recommended)
+dsh plugin --profile <profile> add dsh-plugin-sanitized-data@0.3.1
 
-# npm package (when published)
-# dsh plugin --profile <profile> add dsh-plugin-sanitized-data@0.3.0
+# fallback: install from this repository
+dsh plugin --profile <profile> add https://github.com/dantetest/dsh-plugin-sanitized-data
 ```
 
 Restart/refresh DSH after install. Note: `dsh plugin add` may resolve the newest npm version
@@ -114,11 +114,11 @@ Harness，并提供定制工具卡、右侧工作台入口和侧边栏快捷入�
 ### 安装
 
 ```bash
-# 直接从本仓库安装（当前）
-dsh plugin --profile <profile> add https://github.com/dantetest/dsh-plugin-sanitized-data
+# npm 安装（推荐）
+dsh plugin --profile <profile> add dsh-plugin-sanitized-data@0.3.1
 
-# npm 包（发布后）
-# dsh plugin --profile <profile> add dsh-plugin-sanitized-data@0.3.0
+# 备用：从本仓库安装
+dsh plugin --profile <profile> add https://github.com/dantetest/dsh-plugin-sanitized-data
 ```
 
 安装后重启/刷新 DSH。注意：`dsh plugin add` 可能只解析发布满 24 小时的最新版本；测试新版本时请写明确版本号。
