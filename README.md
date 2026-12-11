@@ -28,16 +28,16 @@ are not uploaded.
 ### Requirements
 
 - DSH `>=0.2.2-rc.1 <0.3.0` (tested on DSH Desktop 0.2.2-rc.5, Windows x64).
-- Sanitized Data desktop app **v1.5.5** installed and activated (3-day full-feature trial or a
-  license). The MCP server is started from the installed app; the app can be downloaded from
-  <https://sd.blctek.com/download>.
+- Sanitized Data desktop app **v1.5.x** (tested with 1.5.5 / 1.5.6) installed and activated
+  (3-day full-feature trial or a license). The MCP server is started from the installed app; the
+  app can be downloaded from <https://sd.blctek.com/download>.
 - Without activation the MCP tools return `license_required`; the connection itself stays healthy.
 
 ### Install
 
 ```bash
 # npm (recommended)
-dsh plugin --profile <profile> add dsh-plugin-sanitized-data@0.3.1
+dsh plugin --profile <profile> add dsh-plugin-sanitized-data@0.3.2
 
 # fallback: install from this repository
 dsh plugin --profile <profile> add https://github.com/dantetest/dsh-plugin-sanitized-data
@@ -107,15 +107,15 @@ Harness，并提供定制工具卡、右侧工作台入口和侧边栏快捷入�
 ### 前置条件
 
 - DSH `>=0.2.2-rc.1 <0.3.0`（已在 DSH Desktop 0.2.2-rc.5 / Windows x64 上验证）。
-- 已安装并激活数据隐站桌面端 **v1.5.5**（3 天全功能试用或正式许可证）。MCP 服务由桌面端启动，
-  下载地址：<https://sd.blctek.com/download>。
+- 已安装并激活数据隐站桌面端 **v1.5.x**（已在 1.5.5 / 1.5.6 上验证；3 天全功能试用或正式许可证）。
+  MCP 服务由桌面端启动，下载地址：<https://sd.blctek.com/download>。
 - 未激活时 MCP 工具返回 `license_required`，连接本身正常。
 
 ### 安装
 
 ```bash
 # npm 安装（推荐）
-dsh plugin --profile <profile> add dsh-plugin-sanitized-data@0.3.1
+dsh plugin --profile <profile> add dsh-plugin-sanitized-data@0.3.2
 
 # 备用：从本仓库安装
 dsh plugin --profile <profile> add https://github.com/dantetest/dsh-plugin-sanitized-data
